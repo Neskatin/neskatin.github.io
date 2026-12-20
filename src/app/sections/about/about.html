@@ -1,0 +1,54 @@
+<div class="container">
+  <h2 class="section-title" appReveal>
+    <span class="kicker">Chapter 1</span>
+    Origin story
+  </h2>
+
+  <div class="grid">
+    <figure class="hero-shot panel halftone" appReveal="100">
+      <img
+        ngSrc="images/alex-full.webp"
+        width="900"
+        height="1200"
+        [alt]="'Comic-style illustration of ' + data.name + ' in a suit on a city rooftop at dusk'"
+      />
+      <figcaption class="caption">{{ data.title }} · {{ data.location }}</figcaption>
+    </figure>
+
+    <div class="story">
+      @for (p of data.about; track $index; let i = $index) {
+        <p class="panel narration" [appReveal]="150 + i * 100">{{ p }}</p>
+      }
+
+      <dl class="facts" appReveal="450">
+        <div>
+          <dt>Based in</dt>
+          <dd>{{ data.location }}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{{ data.title }}</dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>
+            <a [href]="'https://github.com/' + data.githubUser" target="_blank" rel="noopener"
+              >&#64;{{ data.githubUser }}</a
+            >
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <h3 class="principles-title display" appReveal>My code of conduct</h3>
+  <ol class="principles">
+    @for (p of data.principles; track p.title; let i = $index) {
+      <li class="panel panel-hover" [appReveal]="i * 120">
+        <span class="num display" aria-hidden="true">#{{ i + 1 }}</span>
+        <h4>{{ p.title }}</h4>
+        <p>{{ p.text }}</p>
+      </li>
+    }
+  </ol>
+</div>

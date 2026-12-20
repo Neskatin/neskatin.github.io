@@ -1,0 +1,56 @@
+<div class="speed-lines" aria-hidden="true"></div>
+
+<div class="container layout">
+  <div class="copy">
+    <p class="caption intro">Meanwhile, somewhere in {{ data.location }}…</p>
+
+    <h1 class="display name">
+      <span class="first">{{ firstNamePart }}</span>
+      <span class="last">{{ lastNamePart }}</span>
+    </h1>
+
+    <p class="role">
+      <span class="visually-hidden">{{ data.roles.join(', ') }}</span>
+      <span aria-hidden="true">
+        <span class="typed">{{ typed() }}</span><span class="cursor">▌</span>
+      </span>
+    </p>
+
+    <p class="tagline">{{ data.tagline }}</p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#about">My origin story</a>
+      <a class="btn btn-secondary" href="#contact">Let's talk!</a>
+    </div>
+
+    <ul class="socials">
+      @for (s of data.socials; track s.url) {
+        <li>
+          <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+            <app-icon [name]="s.icon" [size]="22" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <figure class="art">
+    <div class="bubble quote">{{ data.quote }}</div>
+    <div class="frame panel halftone">
+      <img
+        ngSrc="images/alex-portrait.webp"
+        width="800"
+        height="800"
+        priority
+        [alt]="'Comic-style portrait of ' + data.name"
+      />
+    </div>
+    <div class="burst badge" aria-hidden="true">
+      <span>{{ data.title }}!</span>
+    </div>
+  </figure>
+</div>
+
+<a class="scroll-hint" href="#about" aria-label="Scroll to the about section">
+  <app-icon name="chevron" [size]="28" />
+</a>

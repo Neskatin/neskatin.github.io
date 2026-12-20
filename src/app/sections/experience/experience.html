@@ -1,0 +1,26 @@
+<div class="container">
+  <h2 class="section-title" appReveal>
+    <span class="kicker">Chapter 4</span>
+    The story so far
+  </h2>
+  <ol class="timeline">
+    @for (job of items; track job.company + job.role; let i = $index) {
+      <li class="panel" [appReveal]="i * 100">
+        <span class="caption period">{{ job.period }}</span>
+        <h3>
+          <span class="display">{{ job.role }}</span>
+          <span class="at">&#64; {{ job.company }}</span>
+        </h3>
+        <p>{{ job.description }}</p>
+        @if (job.highlights?.length) {
+          <ul>
+            @for (h of job.highlights; track h) {
+              <li>{{ h }}</li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ol>
+  <p class="tbc display" appReveal aria-hidden="true">To be continued…</p>
+</div>

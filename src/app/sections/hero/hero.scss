@@ -1,0 +1,219 @@
+:host {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 6.5rem 0 4.5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Radiating comic action lines behind the portrait. */
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(
+    from 0deg at 72% 45%,
+    color-mix(in srgb, var(--shadow) 12%, transparent) 0deg 1.6deg,
+    transparent 1.6deg 7deg
+  );
+  mask-image: radial-gradient(circle at 72% 45%, transparent 12%, #000 30%, transparent 75%);
+  animation: spin 120s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 2deg;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.intro {
+  transform: rotate(-1.5deg);
+  margin: 0 0 1.5rem;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+  .first {
+    color: var(--text);
+    text-shadow: 5px 5px 0 var(--shadow);
+  }
+  .last {
+    color: var(--accent);
+    -webkit-text-stroke: 2px var(--ink-black);
+    paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--ink-black);
+  }
+}
+
+.role {
+  margin: 1.25rem 0 1rem;
+  min-height: 1.4em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  color: var(--text);
+}
+
+.cursor {
+  color: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.tagline {
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2.25rem 0 2rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  a {
+    display: inline-flex;
+    padding: 0.55rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    transition:
+      transform 0.15s,
+      color 0.15s;
+    &:hover {
+      color: var(--accent);
+      transform: translateY(-3px) rotate(-6deg);
+    }
+  }
+}
+
+/* ---------- Portrait ---------- */
+.art {
+  position: relative;
+  margin: 0;
+  padding: 4.5rem 1.5rem 2rem 0;
+}
+
+.frame {
+  padding: 0;
+  overflow: hidden;
+  transform: rotate(2deg);
+  box-shadow: 12px 12px 0 var(--shadow);
+  animation: float 6s ease-in-out infinite;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: rotate(1deg) translateY(-10px);
+  }
+}
+
+.quote {
+  position: absolute;
+  top: 0;
+  left: -1.5rem;
+  z-index: 2;
+  max-width: 17rem;
+  font-size: 1.05rem;
+  --tail-x: 65%;
+  transform: rotate(-3deg);
+}
+
+.badge {
+  position: absolute;
+  right: -1rem;
+  bottom: -1rem;
+  z-index: 2;
+  width: 11rem;
+  aspect-ratio: 1;
+  font-size: 1.3rem;
+  line-height: 1;
+  transform: rotate(-10deg);
+  filter: drop-shadow(4px 4px 0 var(--ink-black));
+  animation: pulse 2.4s ease-in-out infinite;
+
+  span {
+    max-width: 6.5rem;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  color: var(--text);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    order: -1;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+  .quote {
+    left: 0;
+  }
+  .badge {
+    width: 8rem;
+    font-size: 1rem;
+    right: -0.5rem;
+  }
+  .scroll-hint {
+    display: none;
+  }
+}

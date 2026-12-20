@@ -1,0 +1,23 @@
+<div class="container">
+  <h2 class="section-title" appReveal>
+    <span class="kicker">Chapter 2</span>
+    Superpowers
+  </h2>
+  <div class="grid">
+    @for (group of groups; track group.title; let i = $index) {
+      <article
+        class="panel panel-hover halftone"
+        [appReveal]="i * 100"
+        [style.--tone]="tones[i % tones.length]"
+      >
+        <h3 class="display">{{ group.title }}</h3>
+        <p>{{ group.blurb }}</p>
+        <ul class="tags">
+          @for (skill of group.skills; track skill) {
+            <li class="tag">{{ skill }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</div>

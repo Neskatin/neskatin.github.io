@@ -1,0 +1,79 @@
+<div class="container">
+  <h2 class="section-title" appReveal>
+    <span class="kicker">Chapter 3</span>
+    Featured issues
+  </h2>
+
+  <div class="grid">
+    @for (p of featured; track p.name; let i = $index) {
+      <article class="panel panel-hover project" [appReveal]="i * 100">
+        <header>
+          <h3>{{ p.name }}</h3>
+          <div class="links">
+            @if (p.repoUrl) {
+              <a
+                [href]="p.repoUrl"
+                target="_blank"
+                rel="noopener"
+                [attr.aria-label]="p.name + ' source code'"
+              >
+                <app-icon name="github" />
+              </a>
+            }
+            @if (p.liveUrl) {
+              <a
+                [href]="p.liveUrl"
+                target="_blank"
+                rel="noopener"
+                [attr.aria-label]="p.name + ' live site'"
+              >
+                <app-icon name="external" />
+              </a>
+            }
+          </div>
+        </header>
+        <p>{{ p.description }}</p>
+        <ul class="tags">
+          @for (t of p.tags; track t) {
+            <li class="tag">{{ t }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  @if (repos()?.length) {
+    <h3 class="sub caption" appReveal>Fresh off the press — recently on GitHub</h3>
+    <div class="grid repos">
+      @for (r of repos(); track r.name; let i = $index) {
+        <a
+          class="panel panel-hover repo"
+          [href]="r.html_url"
+          target="_blank"
+          rel="noopener"
+          [appReveal]="i * 75"
+        >
+          <h4>{{ r.name }}</h4>
+          <p>{{ r.description || 'No description' }}</p>
+          <footer>
+            @if (r.language) {
+              <span>{{ r.language }}</span>
+            }
+            <span class="stars"><app-icon name="star" [size]="14" /> {{ r.stargazers_count }}</span>
+          </footer>
+        </a>
+      }
+    </div>
+  }
+
+  <p class="more" appReveal>
+    <a
+      class="btn btn-secondary"
+      [href]="'https://github.com/' + githubUser"
+      target="_blank"
+      rel="noopener"
+    >
+      More on GitHub
+    </a>
+  </p>
+</div>

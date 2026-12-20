@@ -1,0 +1,78 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.5rem;
+
+  /* The dashed "story line" */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0;
+    bottom: 0;
+    border-left: var(--stroke) dashed var(--line);
+  }
+
+  > li {
+    padding-top: 2.25rem;
+    max-width: 48rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      /* centre on the story line (ol padding 2.5rem, line at 0.6rem, panel border) */
+      left: calc(-2.5rem - var(--stroke) / 2);
+      top: 1.75rem;
+      width: 1.2rem;
+      height: 1.2rem;
+      background: var(--amber);
+      border: var(--stroke) solid var(--ink-black);
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.period {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.25rem;
+  transform: rotate(-2deg);
+}
+
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+
+  .display {
+    font-size: 1.9rem;
+  }
+}
+
+.at {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+p,
+ul {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.tbc {
+  margin: 3rem 0 0;
+  text-align: right;
+  font-size: 1.6rem;
+  color: var(--accent);
+}

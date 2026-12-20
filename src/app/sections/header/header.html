@@ -1,0 +1,36 @@
+<nav class="container nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Back to top">
+    <img ngSrc="images/alex-portrait.webp" width="40" height="40" alt="" />
+    <span class="display">{{ initials }}<span class="dot">!</span></span>
+  </a>
+
+  <ul class="links" [class.open]="menuOpen()">
+    @for (link of links; track link.href) {
+      <li>
+        <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      </li>
+    }
+  </ul>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="theme.toggle()"
+      [attr.aria-label]="
+        theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      "
+    >
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+    </button>
+    <button
+      type="button"
+      class="icon-btn menu-btn"
+      (click)="menuOpen.set(!menuOpen())"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle menu"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+  </div>
+</nav>
